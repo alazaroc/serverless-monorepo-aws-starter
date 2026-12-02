@@ -95,7 +95,7 @@ export class ApiStack extends cdk.Stack {
         functionName: naming.standard(name.toLowerCase().replace(/fn$/, '')),
         entry: path.join(__dirname, '../../../backend/src/handlers', handlerFile),
         handler: 'handler',
-        runtime: lambda.Runtime.NODEJS_22_X,
+        runtime: lambda.Runtime.NODEJS_26_X,
         architecture: lambda.Architecture.ARM_64,
         tracing: lambda.Tracing.ACTIVE,
         environment: { ...commonEnv, ...extraEnv },
