@@ -26,7 +26,7 @@ On first login Cognito requires changing the password and setting up TOTP MFA.
 
 ## CI/CD
 
-`.github/workflows/pipeline.yml` runs `lint → test → build` (including a `cdk synth` validation) on pushes to `main`, `develop` and `feature/**`, and on pull requests to `main` and `develop`.
+`.github/workflows/pipeline.yml` runs `lint → test → build` (including a `cdk synth` validation) on pushes to `main` and `develop`, and on pull requests to `main` and `develop`.
 
 | Deploy target | Trigger                                   |
 | ------------- | ----------------------------------------- |
