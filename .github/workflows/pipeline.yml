@@ -105,7 +105,7 @@ jobs:
           CDK_DEFAULT_REGION: "eu-west-1"
 
   # ─────────────────────────────────────────────────────────────
-  # CD · Deploy to TEST (manual only: workflow_dispatch, environment=test)
+  # CD · Deploy to TEST (push to develop or workflow_dispatch, environment=test)
   # ─────────────────────────────────────────────────────────────
   deploy-test:
     name: Deploy (test)
@@ -113,7 +113,7 @@ jobs:
     needs: [build]
     # Skipped (not failed) until AWS_ROLE_FOR_GITHUB_DEPLOYMENTS is configured, so the
     # untouched template repo stays green. Set the variable to enable deploys.
-    if: (github.event_name == 'workflow_dispatch' && inputs.environment == 'test') && vars.AWS_ROLE_FOR_GITHUB_DEPLOYMENTS != ''
+    if: ((github.event_name == 'push' && github.ref == 'refs/heads/develop') || (github.event_name == 'workflow_dispatch' && inputs.environment == 'test')) && vars.AWS_ROLE_FOR_GITHUB_DEPLOYMENTS != ''
     environment:
       name: test
     env:
