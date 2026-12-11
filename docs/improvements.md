@@ -5,8 +5,6 @@ Fruto de la revisión del código y de la documentación. Solo lo pendiente: cua
 
 ## Prioridad alta
 
-- **Cualquier usuario puede hacerse ADMIN.** El app client de Cognito permite escribir `custom:role` (`writeAttributes`) y tiene `userSrp`/`userPassword` activos, por lo que un usuario autenticado puede llamar a `UpdateUserAttributes` con su token y cambiar su rol a `ADMIN`; el backend se fía de ese claim del id token para gestionar usuarios. Quitar `custom:role` de `writeAttributes` (dejarlo solo en `readAttributes`). Evidencia: `infra/cdk/lib/auth-stack.ts:53-55`, `backend/src/lib/auth.ts:29`, `backend/src/handlers/users.ts:41`.
-
 ## Prioridad media
 
 - **Tests casi inexistentes.** Solo hay un fichero que prueba esquemas zod; ni handlers, ni `checkItemAccess` (permisos owner/read/write), ni el frontend tienen test, y los scripts usan `--passWithNoTests`, así que CI queda verde sin ejecutar nada en el frontend. El README presenta «tests» y el patrón de ownership y compartición como listo para copiar. Evidencia: `backend/src/__tests__/schemas.test.ts:1`, `frontend/package.json:9`, `backend/package.json:9`, `.github/workflows/pipeline.yml:50-53`.

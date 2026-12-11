@@ -50,9 +50,9 @@ export class AuthStack extends cdk.Stack {
       readAttributes: new cognito.ClientAttributes()
         .withStandardAttributes({ email: true, emailVerified: true })
         .withCustomAttributes('role'),
-      writeAttributes: new cognito.ClientAttributes()
-        .withStandardAttributes({ email: true })
-        .withCustomAttributes('role'),
+      // custom:role is read-only for the client: only the admin API (IAM) sets it,
+      // otherwise any user could promote themselves with UpdateUserAttributes.
+      writeAttributes: new cognito.ClientAttributes().withStandardAttributes({ email: true }),
     });
 
     new ssm.StringParameter(this, 'UserPoolIdParam', {
