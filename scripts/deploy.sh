@@ -62,6 +62,8 @@ deploy_backend() {
   echo "▶ Build shared"
   npm run build -w shared
 
+  echo "▶ Compilar CDK (tsc -> cdk.out/ts): cdk.json arranca el JS ya compilado"
+  (cd infra/cdk && npm run build)
   echo "▶ CDK deploy (storage + auth + api + frontend stacks)"
   (cd infra/cdk && npx cdk deploy --all --require-approval never -c env="$ENV")
 
