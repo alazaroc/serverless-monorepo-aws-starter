@@ -2,7 +2,7 @@
 
 # Serverless Monorepo AWS Starter
 
-**Skip the plumbing, ship the product.** A production-ready skeleton for a full-stack serverless web app on AWS. Clone it, replace two placeholders, deploy.
+**A starter for a full-stack serverless web app on AWS.** Cognito sign-in with mandatory TOTP MFA, four CDK stacks and a GitHub Actions pipeline that deploys through OIDC with no stored secrets. Clone it, replace two placeholders, deploy.
 
 🧩 [Use this template](https://github.com/alazaroc/serverless-monorepo-aws-starter/generate) · 🚀 [Getting started](docs/getting-started.md) · 🤖 [Build with AI](docs/starter-prompt.md)
 
