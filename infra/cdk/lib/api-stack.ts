@@ -11,6 +11,7 @@ import { NodejsFunction } from 'aws-cdk-lib/aws-lambda-nodejs';
 import { Construct } from 'constructs';
 import * as path from 'path';
 import { ResourceNaming } from './naming';
+import { BACKEND_HANDLERS } from './paths';
 
 interface ApiStackProps extends cdk.StackProps {
   naming: ResourceNaming;
@@ -93,7 +94,7 @@ export class ApiStack extends cdk.Stack {
     const fn = (name: string, handlerFile: string, extraEnv?: Record<string, string>) =>
       new NodejsFunction(this, name, {
         functionName: naming.standard(name.toLowerCase().replace(/fn$/, '')),
-        entry: path.join(__dirname, '../../../backend/src/handlers', handlerFile),
+        entry: path.join(BACKEND_HANDLERS, handlerFile),
         handler: 'handler',
         runtime: lambda.Runtime.NODEJS_26_X,
         architecture: lambda.Architecture.ARM_64,
